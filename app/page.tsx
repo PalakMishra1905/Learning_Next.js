@@ -8,7 +8,8 @@ export default function Home() {
         Hello World!
       </h1>
 
-      <Card/>
+      <Card title="Card 1" description="This is the first card"/>
+      <Card title="Card 2" description="This is the second card"/>
     </>
     
   );
