@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,12 +23,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+
+      //It is preferred to use Link tag instead of anchor-tag as <a> tag reloads the page when they are clicked.
+      //This reduces the performance and uses network.
     >
       <body className="min-h-full flex flex-col">
         <nav className="bg-gray-800 p-4 text-white gap-4 flex">
-          <a href='/'>Home</a>
-          <a href='/about'>About</a>
-          <a href='/about/classroom'>ClassRoom</a>
+          <Link href='/'>Home</Link>
+          <Link href='/about'>About</Link>
+          <Link href='/about/classroom'>ClassRoom</Link>
         </nav>
         <div className="outline outline-red-700">
             {children}
