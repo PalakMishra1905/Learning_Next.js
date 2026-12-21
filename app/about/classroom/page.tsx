@@ -1,18 +1,23 @@
 //to access this page /about/classroom
 //because classroom folder is nested inside "about" folder.
 
-import FilterUsers from "@/components/FilterUsers"
+import { Suspense } from "react";
+import FilterUsers from "@/components/FilterUsers";
 
-export default async function classroom(){
+async function UsersList() {
+  const response = await fetch("https://jsonplaceholder.typicode.com/users");
+  const users = await response.json();
+  return <FilterUsers users={users} />;
+}
 
-    const response = await fetch("https://jsonplaceholder.typicode.com/users");
-    const users = await response.json();
-
-    return(
-        <div>
-            <h1>Classroom</h1>
-            <p>This is the classroom page</p>
-            <FilterUsers users={users}/>
-        </div>
-    );
+export default function Classroom() {
+  return (
+    <div>
+      <h1>Classroom</h1>
+      <p>This is the classroom page</p>
+      <Suspense fallback={<p>Loading users...</p>}>
+        <UsersList />
+      </Suspense>
+    </div>
+  );
 }
